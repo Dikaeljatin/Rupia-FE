@@ -157,13 +157,14 @@ export function BalanceHero({
           </div>
           <p className="mt-1 text-[2.5rem] leading-tight font-semibold tracking-tight tabular-nums">{show(balance)}</p>
 
-          <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/85">
-            <div className="flex items-center gap-1.5">
+          {/* Hijau terang & tangerine di atas pill gelap: kartu ini hijau di mode terang maupun gelap */}
+          <dl className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-white/85">
+            <div className="flex items-center gap-1.5 rounded-full bg-black/22 px-2.5 py-0.5 text-[#8BE3AE]">
               <ArrowDownLeft className="size-4" aria-hidden />
               <dt className="sr-only">Pemasukan {period}</dt>
               <dd className="tabular-nums">{show(monthIncome)}</dd>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 rounded-full bg-black/22 px-2.5 py-0.5 text-[#FFA552]">
               <ArrowUpRight className="size-4" aria-hidden />
               <dt className="sr-only">Pengeluaran {period}</dt>
               <dd className="tabular-nums">{show(monthExpense)}</dd>
@@ -183,7 +184,7 @@ export function BalanceHero({
           </Link>
           <Link
             href="/pengeluaran/baru"
-            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-white font-medium text-money-deep outline-none transition-transform hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/60 active:scale-[0.98]"
+            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-tangerine font-medium text-tangerine-ink outline-none transition-transform hover:bg-tangerine/90 focus-visible:ring-2 focus-visible:ring-white/60 active:scale-[0.98]"
           >
             <Minus className="size-4.5" aria-hidden />
             Pengeluaran

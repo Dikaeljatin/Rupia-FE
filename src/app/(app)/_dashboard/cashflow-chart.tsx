@@ -18,7 +18,7 @@ function niceMax(value: number) {
 
 const SERIES = [
   { key: "income", label: "Pemasukan", color: "var(--chart-income)" },
-  { key: "expense", label: "Pengeluaran", color: "var(--chart-expense)" },
+  { key: "expense", label: "Pengeluaran", color: "var(--tangerine)" },
 ] as const;
 
 /** Batang berpasangan pemasukan vs pengeluaran per bulan, dengan tooltip saat disentuh/hover/fokus. */

@@ -23,7 +23,7 @@ export function ExpenseBreakdown({
         <h2 id="breakdown-title" className="font-semibold">
           Pengeluaran {period}
         </h2>
-        <span className="text-sm text-muted-foreground tabular-nums">{formatRupiah(total)}</span>
+        <span className="text-sm text-tangerine-text tabular-nums">{formatRupiah(total)}</span>
       </div>
 
       {items.length === 0 ? (
@@ -48,7 +48,7 @@ export function ExpenseBreakdown({
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
                     <div
                       className="h-full rounded-full"
-                      style={{ width: `${largest > 0 ? (item.amount / largest) * 100 : 0}%`, backgroundColor: "var(--chart-expense)" }}
+                      style={{ width: `${largest > 0 ? (item.amount / largest) * 100 : 0}%`, backgroundColor: "var(--tangerine)" }}
                     />
                   </div>
                 </div>

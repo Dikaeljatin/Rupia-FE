@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/password-input";
 import { login } from "./actions";
+import { AUTH_FORM_CLASS, AUTH_INPUT_CLASS } from "./auth-card";
 import { describedBy, Field, FormAlert, SubmitButton } from "@/components/form-parts";
 
 export function LoginForm() {
@@ -12,7 +13,7 @@ export function LoginForm() {
   const generalError = state?.fields ? undefined : state?.error;
 
   return (
-    <form action={action} className="grid grid-cols-1 gap-5" noValidate>
+    <form action={action} className={AUTH_FORM_CLASS} noValidate>
       <FormAlert message={generalError} />
 
       <Field id="email" label="Email" errors={state?.fields?.email}>
@@ -25,7 +26,7 @@ export function LoginForm() {
           placeholder="nama@email.com"
           defaultValue={state?.values?.email}
           required
-          className="h-10"
+          className={AUTH_INPUT_CLASS}
           {...describedBy("email", state?.fields?.email)}
         />
       </Field>
@@ -36,7 +37,7 @@ export function LoginForm() {
           name="password"
           autoComplete="current-password"
           required
-          className="h-10"
+          className={AUTH_INPUT_CLASS}
           {...describedBy("password", state?.fields?.password)}
         />
       </Field>

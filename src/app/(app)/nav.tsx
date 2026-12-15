@@ -13,6 +13,12 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/setingan", label: "Setingan", icon: Settings },
 ];
 
+/** Warna ikon khusus di sidebar: pemasukan hijau, pengeluaran tangerine. */
+const SIDEBAR_ICON_TONE: Record<string, string> = {
+  "/pemasukan": "text-income",
+  "/pengeluaran": "text-tangerine-text",
+};
+
 function isActive(pathname: string | null, href: string) {
   if (pathname === null) return false;
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -79,7 +85,7 @@ function NavList({ variant, className, pathname }: NavProps & { pathname: string
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
-              <Icon className="size-4.5" aria-hidden />
+              <Icon className={cn("size-4.5", SIDEBAR_ICON_TONE[href])} aria-hidden />
               {label}
             </Link>
           </li>

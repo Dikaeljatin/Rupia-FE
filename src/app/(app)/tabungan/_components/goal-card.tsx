@@ -18,6 +18,8 @@ export function GoalCard({ goal, today }: { goal: SavingGoal; today: string }) {
   const percent = goalPercent(goal);
   const done = goal.savedAmount >= goal.targetAmount;
   const color = goal.color ?? "var(--primary)";
+  // Versi terang (mode gelap) / gelap (mode terang) dari warna target, ≥4.5:1 untuk semua warna palet.
+  const tone = `color-mix(in oklab, ${color} 60%, var(--foreground))`;
 
   return (
     <Link
@@ -43,9 +45,14 @@ export function GoalCard({ goal, today }: { goal: SavingGoal; today: string }) {
       <div>
         <ProgressBar percent={percent} color={color} label={`Progres ${goal.name}`} />
         <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-          <span className="tabular-nums">{percent}%</span>
+          <span className="tabular-nums" style={{ color: tone }}>
+            {percent}%
+          </span>
           {goal.targetDate && !done && (
-            <span className="inline-flex items-center gap-1">
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
+              style={{ backgroundColor: `color-mix(in oklch, ${color} 16%, transparent)`, color: tone }}
+            >
               <CalendarClock className="size-3.5" aria-hidden />
               {deadlineText(goal.targetDate, today)}
             </span>

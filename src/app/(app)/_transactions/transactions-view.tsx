@@ -16,13 +16,17 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 /** Halaman daftar Pemasukan / Pengeluaran per bulan. */
 export function TransactionsView({ type, searchParams }: { type: TransactionType; searchParams: SearchParams }) {
   const cfg = TX_CONFIG[type];
+  const expense = type === "EXPENSE";
   return (
     <>
       <PageHeader
         title={cfg.title}
         description={cfg.description}
         action={
-          <Link href={`${cfg.slug}/baru`} className={cn(buttonVariants({ size: "lg" }), "h-10 shrink-0 px-3.5")}>
+          <Link
+            href={`${cfg.slug}/baru`}
+            className={cn(buttonVariants({ size: "lg" }), "h-10 shrink-0 px-3.5", expense && "bg-tangerine text-tangerine-ink hover:bg-tangerine/90")}
+          >
             <Plus aria-hidden />
             Tambah
           </Link>
@@ -52,25 +56,33 @@ async function MonthContent({ type, searchParams }: { type: TransactionType; sea
       <section
         className={cn(
           "mt-4 rounded-2xl p-5",
-          income ? "bg-linear-to-br from-money-from to-money-to text-white" : "bg-card ring-1 ring-border",
+          income
+            ? "bg-linear-to-br from-money-from to-money-to text-white"
+            : "relative overflow-hidden bg-linear-135 from-[#F7A04A] via-[#F28C28] to-[#E57A16] text-tangerine-ink",
         )}
       >
-        <p className={cn("text-sm", income ? "text-white/85" : "text-muted-foreground")}>
+        {!income && (
+          <div aria-hidden="true" className="pointer-events-none absolute -top-12 -right-10 size-36 rounded-full bg-white/14" />
+        )}
+        <p className={cn("relative text-sm", income ? "text-white/85" : "text-tangerine-ink")}>
           {cfg.totalLabel} · {monthLabel(month)}
         </p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{formatRupiah(data.total)}</p>
-        <p className={cn("mt-1 text-sm", income ? "text-white/85" : "text-muted-foreground")}>
+        <p className="relative mt-1 text-3xl font-semibold tracking-tight tabular-nums">{formatRupiah(data.total)}</p>
+        <p className={cn("relative mt-1 text-sm", income ? "text-white/85" : "text-tangerine-ink")}>
           {data.count} transaksi
         </p>
       </section>
 
       {data.items.length === 0 ? (
         <div className="mt-6 grid place-items-center rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-accent text-primary">
+          <span className={cn("grid size-12 place-items-center rounded-full bg-accent", income ? "text-primary" : "text-tangerine-text")}>
             <ReceiptText className="size-6" aria-hidden />
           </span>
           <p className="mt-4 font-medium">{cfg.empty}</p>
-          <Link href={`${cfg.slug}/baru`} className={cn(buttonVariants({ size: "lg" }), "mt-5 h-10 px-4")}>
+          <Link
+            href={`${cfg.slug}/baru`}
+            className={cn(buttonVariants({ size: "lg" }), "mt-5 h-10 px-4", !income && "bg-tangerine text-tangerine-ink hover:bg-tangerine/90")}
+          >
             <Plus aria-hidden />
             {cfg.addLabel}
           </Link>
@@ -135,7 +147,11 @@ function GroupedList({ items, type }: { items: Transaction[]; type: TransactionT
                     href={`${cfg.slug}/${t.id}`}
                     className="flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted"
                   >
-                    <CategoryIcon icon={t.category?.icon} color={t.category?.color} className="size-10" />
+                    <CategoryIcon
+                      icon={t.category?.icon}
+                      color={t.category?.color}
+                      className={cn("size-10", type === "EXPENSE" && "bg-tangerine-soft! text-tangerine-text!")}
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 font-medium">
                         <span className="truncate">{t.category?.name ?? cfg.title}</span>
@@ -151,7 +167,7 @@ function GroupedList({ items, type }: { items: Transaction[]; type: TransactionT
                     <p
                       className={cn(
                         "shrink-0 font-semibold tabular-nums",
-                        type === "INCOME" ? "text-income" : "text-foreground",
+                        type === "INCOME" ? "text-income" : "text-tangerine-text",
                       )}
                     >
                       {cfg.sign} {formatRupiah(t.amount)}

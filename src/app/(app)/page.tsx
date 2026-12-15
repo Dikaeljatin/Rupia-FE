@@ -148,7 +148,12 @@ function SavingGoals({ goals }: { goals: DashboardSavingGoal[] }) {
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/10">
                   <div className="h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: tint }} />
                 </div>
-                <span className="text-xs text-muted-foreground tabular-nums">{percent}%</span>
+                <span
+                  className="text-xs tabular-nums"
+                  style={{ color: `color-mix(in oklab, ${tint} 60%, var(--foreground))` }}
+                >
+                  {percent}%
+                </span>
               </div>
             </div>
           </Link>

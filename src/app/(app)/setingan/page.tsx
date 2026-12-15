@@ -10,14 +10,13 @@ import { logout } from "../../(auth)/actions";
 import { logoutEverywhere } from "./_components/actions";
 import { AvatarEditor } from "./_components/avatar-editor";
 import { ProfileForm } from "./_components/profile-form";
-import { ThemePicker } from "./_components/theme-picker";
 
 export const metadata: Metadata = { title: "Setingan" };
 
 export default function SetinganPage() {
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title="Setingan" description="Profil, keuangan, tampilan, dan keamanan." />
+      <PageHeader title="Setingan" description="Profil, keuangan, dan keamanan." />
 
       <div className="grid grid-cols-1 gap-6">
         <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-hidden />}>
@@ -36,13 +35,6 @@ export default function SetinganPage() {
           <MenuLink href="/setingan/rutin" icon={Repeat} title="Transaksi rutin" description="Gaji, tagihan, langganan otomatis" />
           <MenuLink href="/setingan/ekspor" icon={FileDown} title="Ekspor data" description="Unduh transaksi sebagai CSV (Excel)" />
         </MenuGroup>
-
-        <section aria-labelledby="tampilan-title">
-          <h2 id="tampilan-title" className="mb-2 px-1 text-sm font-medium text-muted-foreground">
-            Tampilan
-          </h2>
-          <ThemePicker />
-        </section>
 
         <MenuGroup title="Keamanan">
           <MenuLink href="/setingan/password" icon={KeyRound} title="Ubah password" description="Ganti password akunmu" />
